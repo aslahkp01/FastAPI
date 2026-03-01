@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 from models import product
+from database import session,engine
+import database_models
 app=FastAPI()
+database_models.Base.metadata.create_all(bind=engine)
 
 @app.get("/")
 def greet():
@@ -12,9 +15,21 @@ products= [
     product(id=3, name="Pen", description="A blue ink pen", price=1.99, quantity=100),
     product(id=4, name="Table", description="A wooden table", price=199.99, quantity=20),
 ]
+def init_db() :
+    db=session()
+    count=db.query(database_models.product).count
+
+    if count==0 :
+        for product in products :
+            db.add(database_models.product(**product.model_dump()))
+        db.commit()
+
+init_db()
 
 @app.get("/products")
 def get_all_products() :
+    db=session()
+    db.query()
     return products
 @app.get("/product/{id}")
 def get_product_by_id(id:int) :
