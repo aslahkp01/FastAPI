@@ -16,3 +16,28 @@ products= [
 @app.get("/products")
 def get_all_products() :
     return products
+@app.get("/product/{id}")
+def get_product_by_id(id:int) :
+    for product in products :
+        if product.id==id:
+            return product
+    return "product not found"
+@app.post("/product")
+def add_product(product : product) :
+    products.append(product)
+    return product
+@app.put("/product")
+def update_product(id : int , product :product) :
+    for i in range(len(products)) :
+        if products[i].id==id :
+            products[i]=product
+            return "Product Updated Successfully"
+    return "product not found"
+@app.delete("/product")
+def delete_product(id:int ) :
+    for i in range(len(products)) :
+        if products[i].id==id :
+            del products[i]
+            return "Product Deleted Successfully"
+    return "Product not found"
+        
